@@ -1,0 +1,112 @@
+\documentclass[final,oneside]{vutinfth}
+
+% Packages
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{hyperref}
+
+% Bibliography
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% Graphics
+\graphicspath{{template/graphics/}{figures/}}
+
+% Paper information
+\newcommand{\papertitle}{
+    Machine Learning-Based Intrusion Detection
+    in Industrial Cyber-Physical Systems
+}
+
+\settitle{\papertitle}{\papertitle}
+\setauthor{}{Andrei Ciuta}{}{male}
+\setadvisor{Prof.}{Ezio Bartocci}{}{male}
+\setthesis{bachelor}
+
+\setcurriculum
+    {Winter Semester 2026/27}
+    {Wintersemester 2026/27}
+
+% Adapt the original TU Wien title page
+\makeatletter
+
+\newcommand{\seminarcover}{%
+    \begingroup
+
+    \@setthesisname{SEMINAR PAPER}
+
+    \renewcommand{\vutinfth@polylingual@submission}
+        {submitted for the course}
+
+    \@setdegreename
+        {193.052 Scientific Research and Writing}
+
+    \renewcommand{\vutinfth@polylingual@in}{}
+
+    \renewcommand{\vutinfth@polylingual@Registrationnumber}{}
+    \def\vutinfth@data@regnumber{}
+
+    \renewcommand{\SignatureBlock}{}
+
+    \addtitlepage{english}
+
+    \endgroup
+}
+
+\makeatother
+
+% Formatting
+\setsecnumdepth{subsection}
+\counterwithout{section}{chapter}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+
+\nonzeroparskip
+\setlength{\parindent}{0pt}
+
+% Document
+\begin{document}
+
+\selectlanguage{english}
+
+\frontmatter
+\seminarcover
+
+\mainmatter
+\pagestyle{plain}
+
+\section*{Abstract}
+\input{sections/abstract}
+
+\section{Introduction}
+\input{sections/introduction}
+
+\section{Background}
+\input{sections/background}
+
+\section{Methodology and Comparison Criteria}
+\input{sections/methodology}
+
+\section{Comparative Analysis}
+\input{sections/comparison}
+
+\section{Discussion and Future Challenges}
+\input{sections/discussion}
+
+\section{Conclusion}
+\input{sections/conclusion}
+
+\printbibliography[
+    heading=subbibliography,
+    title={References}
+]
+
+\end{document}
