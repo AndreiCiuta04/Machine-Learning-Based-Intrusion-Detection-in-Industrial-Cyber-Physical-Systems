@@ -1,0 +1,54 @@
+{
+    "files.exclude": {
+        "template": true,
+        "build": true,
+        "literature": false,
+        "notes": false,
+        ".vscode": true,
+        ".gitignore": true,
+        ".gitmodules": true,
+        "README.md": true,
+        "**/.gitkeep": true,
+        "**/*.cls": true,
+        "**/*.aux": true,
+        "**/*.log": true,
+        "**/*.out": true,
+        "**/*.bbl": true,
+        "**/*.bcf": true,
+        "**/*.blg": true,
+        "**/*.fls": true,
+        "**/*.fdb_latexmk": true,
+        "**/*.synctex.gz": true,
+        "**/*.run.xml": true
+    },
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk",
+            "tools": ["latexmk"]
+        }
+    ],
+    "[latex]": {
+        "editor.wordWrap": "on",
+        "editor.fontSize": 16,
+        "editor.minimap.enabled": false,
+        "editor.tabSize": 4
+    },
+    "ltex.language": "en-US"
+}

@@ -1,0 +1,52 @@
+# Build directory
+build/
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Compiled document
+/main.pdf
+
+# Local research material
+literature/
+notes/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local backups
+*.backup
+
+# Research material
+literature/
+notes/
+
+# Compilation artifacts
+build/
+*.xmpdata
+*.mw
+*.idx
+*.ilg
+*.ind
+*.gls
+*.glo
+*.acn
+*.acr
+*.alg
