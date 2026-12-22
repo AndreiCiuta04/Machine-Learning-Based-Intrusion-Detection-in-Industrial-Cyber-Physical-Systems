@@ -1,5 +1,15 @@
 % !TeX root = ../main.tex
 
-Industrial cyber-physical systems are responsible for the operation of many essential services, such as water treatment and electricity distribution. A successful cyberattack on such a system can therefore have consequences in the physical world. In this paper, we investigate how effectively supervised and unsupervised machine learning methods can detect previously unseen attacks on industrial control systems.
-
-A common problem we encountered in the literature concerns the evaluation of these methods. If a model has already seen examples of an attack during training, how much can we conclude about its ability to detect an unfamiliar one? For this reason, we pay particular attention to how the authors trained and evaluated their models. In one of the studies we reviewed, excluding a single attack category from training caused the recall of a random forest classifier to drop from 97.8\% to 2.2\% for that category. An alternative is to train a model exclusively on data collected during normal operation. However, an attack may go unnoticed if the resulting measurements fall within the expected range. We also look at how attention mechanisms can help identify unusual relationships between sensor readings and how large language models can help operators understand why an alarm was raised.
+An intrusion detector may recognise a familiar attack and miss a new one on
+the same plant. We review how well supervised classifiers and models
+trained only on normal operating data detect previously unseen attacks in
+industrial control systems. In the most extreme case in a gas pipeline
+study, a random forest's recall fell from 97.8\% to 2.2\% when the authors
+excluded one attack category from training. For another category it stayed
+at 100\%. Models trained on normal data also varied considerably in which
+attacks they detected. We found that even when a model was trained without
+attacks, the authors sometimes used the attacks under evaluation to decide
+when to raise an alarm. This makes it difficult to tell how well the
+detector would perform on a new attack. We also examine how relationships
+between sensors can help identify unusual readings and how language models
+can help operators investigate them.
