@@ -1,0 +1,119 @@
+% !TeX root = ../main.tex
+% !TeX root = ../main.tex
+
+\subsection{Industrial Control Systems}
+
+An industrial control system (ICS) consists of hardware and
+software components used to monitor and control industrial
+processes. A basic control loop consists of sensors, a controller
+and actuators \cite{nist2023}.
+
+Consider a water tank that needs to be maintained at a certain
+water level. A sensor measures the current level and communicates
+it to a controller, which compares the measurement with the
+desired value. If the water level is too low, the controller
+instructs an actuator to open the corresponding valve. The
+sensor continues to measure the water level, allowing the
+controller to determine when to close the valve again.
+
+The measurements collected throughout this process form a time
+series. Since the behaviour of one component often depends on
+that of another, these measurements can also provide information
+about the expected behaviour of other components in the
+system \cite{deng2021}.
+
+\subsection{Intrusion Detection}
+
+An intrusion detection system (IDS) monitors the activity of
+a system or network for indications of a possible security
+incident. Two common approaches are signature-based and
+anomaly-based intrusion detection \cite{nist2007}.
+
+Signature-based detection relies on previously documented
+characteristics of attacks. Anomaly-based detection, on the
+other hand, requires a description of what constitutes normal
+behaviour. An alarm is raised when the observed behaviour
+deviates sufficiently from what is expected.
+
+An important consideration is that an anomaly does not
+necessarily correspond to an attack. For instance, temporarily
+shutting down a pump for maintenance may result in measurements
+that differ considerably from those recorded during regular
+operation. Determining whether such a deviation is malicious
+is a separate problem \cite{sommer2010}.
+
+\subsection{Machine Learning Approaches}
+
+In supervised learning, each training observation is associated
+with a known output. The objective is to learn a relationship
+between the input variables and the corresponding output that
+can be applied to new observations \cite{james2023}.
+
+In the context of intrusion detection, this can be achieved by
+providing a classifier with examples of both normal and
+malicious activity. Once trained, the classifier assigns
+incoming observations to one of these classes.
+
+Unsupervised learning deals with observations for which no
+output variable is provided. Instead, the objective is to
+identify structures or relationships within the available
+data \cite{james2023}.
+
+A distinction is necessary when discussing models trained
+exclusively on data known to represent normal operation.
+Chandola et al.~\cite{chandola2009} classify this approach
+as semi-supervised anomaly detection, since information about
+the normal class is available during training. Some of the
+studies considered in this paper refer to similar approaches
+as unsupervised learning \cite{inoue2017,kravchik2018}.
+
+To avoid ambiguity, we distinguish between these approaches
+according to the information available during training and
+model selection.
+
+\subsection{Evaluation Metrics}
+
+The performance of an intrusion detection system can be
+described using the following four outcomes:
+
+\begin{itemize}
+    \item True positive (TP): an attack is correctly identified.
+    \item True negative (TN): normal activity is correctly identified.
+    \item False positive (FP): normal activity is classified as an attack.
+    \item False negative (FN): an attack remains undetected.
+\end{itemize}
+
+Precision describes the proportion of positive predictions
+that are correct, whereas recall describes the proportion of
+actual positives that the model successfully identifies.
+The F1-score is the harmonic mean of precision and recall
+\cite{fung2022}.
+
+\begin{equation}
+    \mathrm{Precision} = \frac{TP}{TP + FP}
+\end{equation}
+
+\begin{equation}
+    \mathrm{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+
+\begin{equation}
+    F_1 = 2 \cdot
+    \frac{\mathrm{Precision} \cdot \mathrm{Recall}}
+    {\mathrm{Precision} + \mathrm{Recall}}
+\end{equation}
+
+Another commonly used metric is the area under the receiver
+operating characteristic curve (AUROC). It measures how well
+a model distinguishes between the two classes across different
+classification thresholds. An AUROC of 0.5 corresponds to
+random ranking, while a value of 1 indicates perfect
+separation \cite{james2023}.
+
+When evaluating industrial intrusion detection systems, it is
+also necessary to specify what constitutes a positive
+observation. An attack lasting several hours may account for
+thousands of individual measurements but still represent a
+single attack. Consequently, evaluating individual measurements
+and evaluating entire attacks can lead to considerably
+different conclusions about the same model \cite{fung2022}.
