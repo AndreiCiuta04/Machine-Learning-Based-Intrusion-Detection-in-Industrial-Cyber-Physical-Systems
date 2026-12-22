@@ -74,6 +74,7 @@
 
 % Document
 \hypersetup{hidelinks}
+\AtBeginBibliography{\raggedright\setlength{\emergencystretch}{2em}}
 \begin{document}
 
 \selectlanguage{english}
@@ -84,6 +85,12 @@
 \mainmatter
 \pagestyle{plain}
 
+% WA body layout v1
+\newgeometry{left=30mm,right=30mm,top=28mm,bottom=30mm,footskip=12mm,headheight=38pt}
+\selectlanguage{english}
+\setquotestyle{english}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
 \section*{Abstract}
 \input{sections/abstract}
 
