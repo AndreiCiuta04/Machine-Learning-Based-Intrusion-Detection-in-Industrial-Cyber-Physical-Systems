@@ -1,0 +1,53 @@
+% !TeX root = ../main.tex
+
+Industrial cyber-physical systems (CPS) combine computational
+components with physical processes. What distinguishes them from
+conventional computer systems is that the decisions made by their
+computational components directly influence their physical
+surroundings. We encounter such systems in many areas of everyday
+life, including transportation, electricity distribution and water
+treatment. In the case of a water treatment plant, for example,
+manipulating the measurements of a water level sensor could cause
+a tank to overflow. The consequences of a cyberattack can therefore
+extend beyond the loss of information and result in physical damage
+or even endanger human lives \cite{kravchik2018}.
+
+Traditional signature-based intrusion detection systems identify
+attacks by searching for patterns associated with previously
+documented attacks. A limitation of this approach becomes apparent
+when an attack bears little resemblance to any of the attacks
+known to the system \cite{sommer2010}.
+
+One reason why machine learning is particularly interesting in
+industrial environments is the repetitive nature of many industrial
+processes. Consider a water treatment plant in which the same
+tanks are filled and emptied several times a day. Given enough
+observations, a model could learn how the water levels normally
+change as valves open and close. A deviation from this behaviour
+could then indicate an attack. However, a faulty sensor or a
+maintenance operation could produce a similar deviation
+\cite{kravchik2018,sommer2010}.
+
+Another difficulty lies in determining what a model has actually
+learned. Kus et al.~\cite{kus2022} demonstrated this by excluding
+individual attack categories from the training data. For one
+such category, the recall of a random forest classifier dropped
+from 97.8\% to 2.2\%. The classifier had learned to recognise
+attacks belonging to that category, but performed poorly when
+it had no previous examples to learn from. This observation
+motivates the following research question:
+
+\begin{quote}
+\textit{How effectively can supervised and unsupervised machine
+learning methods detect previously unseen cyberattacks in
+industrial control systems?}
+\end{quote}
+
+To answer this question, we compare existing approaches and
+examine how their authors evaluated them. We also consider the
+role of attention mechanisms in identifying relationships between
+sensor measurements \cite{deng2021}. Such relationships can help
+explain why an otherwise ordinary measurement appears suspicious.
+Finally, we discuss how large language models could assist human
+operators in interpreting alarms and investigating their possible
+causes \cite{woo2026}.
