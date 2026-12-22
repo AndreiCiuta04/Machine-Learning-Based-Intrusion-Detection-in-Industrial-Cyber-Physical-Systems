@@ -1,1 +1,49 @@
 % !TeX root = ../main.tex
+
+The starting point of our literature review was the work of
+Sommer and Paxson~\cite{sommer2010}, Inoue et al.~\cite{inoue2017}
+and Kravchik and Shabtai~\cite{kravchik2018}. We extended our
+selection to include studies that specifically investigate the
+detection of previously unseen attacks, as well as more recent
+approaches involving attention mechanisms and large language
+models.
+
+A difficulty we encountered when comparing these studies was
+that a higher reported F1-score does not necessarily imply that
+one model performs better than another. A model may have been
+evaluated on a less challenging dataset or on attacks that
+closely resemble those encountered during training. We therefore
+base our comparison on the following four criteria.
+
+\textbf{Training data and generalisation.}
+We examine whether the authors used labelled attack data during
+training and whether individual attacks or entire attack
+categories were excluded. We also consider whether knowledge
+of the test attacks influenced the choice of model parameters
+or detection thresholds.
+
+\textbf{Datasets.}
+We distinguish between approaches that analyse network traffic
+and those that rely on measurements collected from physical
+components. Where possible, we compare results obtained on the
+same datasets, with particular attention to the Secure Water
+Treatment (SWaT) testbed.
+
+\textbf{Evaluation metrics.}
+We examine the metrics reported by each study and whether the
+authors evaluate individual observations, time windows or
+entire attacks. These distinctions are particularly relevant
+when attacks differ considerably in duration~\cite{fung2022}.
+
+\textbf{Operational considerations.}
+A detector with a higher recall may also produce considerably
+more false alarms. Investigating these alarms requires time
+and resources and may interfere with regular operation.
+Whether an improvement in recall justifies the additional
+false alarms depends on their cost and the consequences of
+an undetected attack~\cite{sommer2010}.
+
+For these reasons, we refrain from establishing an overall
+ranking of the models and instead examine the conditions under
+which each approach performs well and where its limitations
+become apparent.

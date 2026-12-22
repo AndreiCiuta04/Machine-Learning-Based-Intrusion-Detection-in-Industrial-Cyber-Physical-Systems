@@ -1,1 +1,78 @@
 % !TeX root = ../main.tex
+
+Table~\ref{tab:protocols} compares four studies. We chose the first two
+because they evaluate detectors on the same water treatment plant but count
+detections differently. The other two explicitly leave attacks out of
+training. Mesca et al.~\cite{mesca2026} also test supervised and
+normal-only models on the same network traffic.
+
+\input{tables/literature-comparison}
+
+\subsection{Which attacks did the models detect?}
+
+In the gas pipeline experiment, Kus et al.~\cite[Fig.~4(a)]{kus2022}
+measured the proportion of attack packets that the classifier recognised.
+The random forest still recognised every packet in category~5 when the
+authors left it out of training. For category~4 it recognised just over two
+in a hundred. The distinction matters because an attack can be new to the
+training set and still share features with familiar attacks. The experiment
+shows how much recall varies between categories. It leaves open which
+features the classifier relied on.
+
+Mesca et al.~\cite[Tables~4 and~6]{mesca2026} tested this problem on
+network traffic from SWaT. They held out one attack identifier at a time
+and reported results for 16 attacks. XGBoost achieved a mean AUROC of
+0.315. The authors also report 0.884 for a random split, but that
+experiment used 15 files and a single time window. The held-out experiment
+used 30 files and features from several window lengths. We therefore cannot
+attribute the entire difference to the split.
+
+On the same 16 tests, the long short-term memory (LSTM) autoencoder trained
+on normal traffic achieved a mean AUROC of 0.550. The supervised
+bidirectional LSTM achieved 0.215. Both use LSTM units, but their
+architectures and learning objectives differ. We cannot tell how much of
+the gap is due to the training labels alone. Even for the autoencoder, the
+AUROC ranged from 0.046 for attack~20 to 0.894 for
+attack~29~\cite[Table~6]{mesca2026}. A single average tells us little about
+which attacks an operator might miss.
+
+\subsection{What counts as a detection?}
+
+Inoue et al.~\cite[Tables~II and~III]{inoue2017} report an $F_1$-score of
+0.803 for their neural network. Counting the entries in their per-attack
+results, we found that the network had zero recall for 23 of the 36
+attacks. How can both results be true? The authors calculated $F_1$ over
+individual log entries. A long attack can contribute thousands of correctly
+classified entries, while a brief attack that goes entirely unnoticed may
+contribute very few errors. The authors also report difficulties with
+gradual changes in sensor readings.
+
+Kravchik and Shabtai~\cite{kravchik2018} counted an attack as detected if
+an alarm overlapped the attack or a fixed recovery period afterwards. A
+tank may still be overflowing after an attacker stops manipulating a
+sensor, so an alarm at that point could be useful. For an operator trying
+to prevent the overflow, however, the timing matters. The event-level $F_1$
+of 0.920 does not tell us how often the alarm came early enough.
+
+Both studies used normal data to fit their models. They then used labelled
+attack data to select thresholds that maximised
+$F_1$~\cite{inoue2017,kravchik2018}. The reported scores tell us how well
+the chosen thresholds worked on those attacks. To find out whether the
+thresholds also work on unfamiliar attacks, we would need to fix them
+before evaluating a separate set of attacks.
+
+\subsection{What can an operator learn from an alarm?}
+
+A flow reading can fall within its usual range and still be wrong. Deng and
+Hooi~\cite{deng2021} describe a case in which the reported flow no longer
+agreed with the position of the valve controlling it. Their Graph Deviation
+Network uses attention to give different weights to readings from related
+sensors when predicting a value. In this example, the discrepancy between
+the flow and the valve gave the operator a reason to check both.
+
+Woo et al.~\cite{woo2026} use a large language model to suggest possible
+causes of an alarm and checks an operator could carry out. In the valve
+example, an operator might first check whether the valve actually moved. An
+explanation can help with that investigation. Whether it also helps a
+detector recognise more unfamiliar attacks is a separate question, which
+these examples leave open.

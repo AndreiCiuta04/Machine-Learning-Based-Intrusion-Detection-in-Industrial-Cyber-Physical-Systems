@@ -1,0 +1,78 @@
+% !TeX root = ../main.tex
+
+\begin{table}[htbp]
+\centering
+
+\caption{Evaluation conditions of selected industrial intrusion
+detectors. Results across studies are not directly comparable.}
+\label{tab:protocols}
+
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+
+Criterion
+& Inoue et al.\ \cite{inoue2017}
+& Kravchik and Shabtai \cite{kravchik2018}
+& Kus et al.\ \cite{kus2022}
+& Mesca et al.\ \cite{mesca2026} \\
+
+\midrule
+
+Data
+& SWaT process data
+& SWaT process data
+& Gas pipeline packets
+& SWaT network traffic \\
+
+Model
+& LSTM network
+& Ensemble of stage-specific 1D CNNs
+& Random forest
+& XGBoost and LSTM autoencoder \\
+
+Training
+& Normal only
+& Normal only
+& Labelled traffic
+& Labelled for XGBoost, normal only for autoencoder \\
+
+Test attacks
+& All excluded from fitting
+& All excluded from fitting
+& Type or category held out
+& One attack ID held out per fold \\
+
+Threshold
+& Tuned on attack data for $F_1$
+& Tuned with window length on attack data for $F_1$
+& No tuning reported
+& AUROC needs no fixed threshold \\
+
+Measure
+& Entry-level $F_1$
+& Event-level $F_1$
+& Packet recall by category
+& Mean AUROC over 16 folds \\
+
+False alarms
+& Entry-level precision
+& Event-level precision
+& Precision and benign packet recall
+& Recall at a 5\% false positive rate \\
+
+\midrule
+
+Result
+& 0.803
+& 0.920
+& Category 4: 97.8\% to 2.2\%
+& XGBoost: 0.315\par Autoencoder: 0.550 \\
+
+\bottomrule
+\end{tabularx}
+
+\end{table}
