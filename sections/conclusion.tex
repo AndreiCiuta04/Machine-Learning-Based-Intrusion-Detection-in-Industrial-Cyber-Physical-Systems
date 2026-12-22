@@ -1,1 +1,14 @@
 % !TeX root = ../main.tex
+
+Neither approach detected unfamiliar attacks consistently across the
+studies we reviewed. A supervised classifier recognised nearly all the
+packets in some unfamiliar categories and very few in others. Training on
+normal data makes it possible to build a detector without examples of
+attacks, but it can still miss a gradual change in a sensor reading. It
+also matters whether the authors used attack labels to decide when the
+detector should raise an alarm.
+
+For a water treatment plant, the practical question is whether the operator
+receives a useful warning in time to act. Reporting the delay and the
+missed attacks alongside the overall score would make that question easier
+to answer.

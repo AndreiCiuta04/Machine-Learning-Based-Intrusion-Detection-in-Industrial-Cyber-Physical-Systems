@@ -1,1 +1,34 @@
 % !TeX root = ../main.tex
+
+Suppose we had to choose between two settings for the same detector. One
+catches three more attacks, but staff have to investigate 80 additional
+false alarms. Which setting would we choose?
+
+These figures come from Fung et al.~\cite[Table~3]{fung2022}. On the Water
+Distribution (WADI) testbed, tuning an LSTM using point-based $F_1$ led to
+143 false alarms and 10 detected attacks out of 13. Tuning it using
+range-based $F_1$, which evaluates intervals of anomalous behaviour, led to
+63 false alarms and seven detections.
+
+We can estimate when the extra alarms would be worth investigating. Let
+$C_{\mathrm{FP}}$ be the cost of investigating one false alarm and
+$C_{\mathrm{FN}}$ the cost of missing one attack. If all false alarms cost
+the same and all missed attacks cost the same, the first setting has a
+lower total cost when
+\[
+  80 C_{\mathrm{FP}} < 3 C_{\mathrm{FN}}.
+\]
+In this example, missing one attack would have to cost more than $80/3$
+times the cost of investigating a false alarm, or about 27 times as much.
+The calculation ignores detection delays and differences in severity. In a
+real plant, knowing which attacks the detector missed could change the
+decision entirely.
+
+A useful comparison would test both training approaches on the same
+measurements, reserve entire attack categories for the final test and
+choose thresholds on separate validation data. We would also report how
+long each attack went undetected and how many false alarms operators
+received per day. Repeating the experiment at another plant would help
+establish whether the results depend on the particular equipment and
+operating routines at SWaT. Our review covers a small selection of studies,
+several of which use that same testbed.
